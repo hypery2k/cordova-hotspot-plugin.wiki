@@ -1,14 +1,26 @@
 :source: https://raw.githubusercontent.com/hypery2k/cordova-hotspot-plugin/master
 
 Within your existing Ionic project add the plugin
-`
+
+[source,shell]
+------------
 cordova plugin add cordova-plugin-hotspot
-`
+------------
 
 Integrate in your app, e.g:
 
-[source,java]
+[source,javascript]
 ------------
-include::{source}/example/hotspot-app/www/js/controllers.js[lines=29..43]
+// default to WPA2PSK
+$scope.config = { mode: 'WPA2PSK' };
+cordova.plugins.hotspot.isHotspotEnabled(
+    function () {
+        $ionicLoading.hide();
+        $scope.isHotSpotActive = true;
+    }, function () {
+        $ionicLoading.hide();
+        $scope.isHotSpotActive = false;
+    }
+);
 ------------
 .Listing 1: Controller
