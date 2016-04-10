@@ -1,0 +1,14 @@
+:source: https://raw.githubusercontent.com/hypery2k/cordova-hotspot-plugin/master
+
+Within your existing Ionic project add the plugin
+`
+cordova plugin add cordova-plugin-hotspot
+`
+
+Integrate in your app, e.g:
+
+[source,java]
+------------
+include::{source}/example/hotspot-app/www/js/controllers.js[lines=29..43]
+------------
+.Listing 1: Controller
